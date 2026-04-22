@@ -46,7 +46,6 @@ export default function TicketDetail() {
         <p><strong>Category:</strong> {ticket.category}</p>
         <p><strong>Priority:</strong> {ticket.priority}</p>
         <p><strong>Status:</strong> {ticket.status}</p>
-        <p><strong>User:</strong> {ticket.user}</p>
         <p><strong>Created:</strong> {new Date(ticket.createdAt).toLocaleString()}</p>
         <p><strong>Updated:</strong> {new Date(ticket.updatedAt).toLocaleString()}</p>
       </div>

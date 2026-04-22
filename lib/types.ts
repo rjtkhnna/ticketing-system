@@ -7,5 +7,4 @@ export interface Ticket {
   status: 'Open' | 'In Progress' | 'Resolved' | 'Closed';
   createdAt: string;
   updatedAt: string;
-  user: string;
 }

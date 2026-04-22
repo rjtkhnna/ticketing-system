@@ -17,8 +17,8 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { title, description, category, priority, user } = body;
-    if (!title || !description || !category || !priority || !user) {
+    const { title, description, category, priority } = body;
+    if (!title || !description || !category || !priority) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
     const data = fs.readFileSync(filePath, 'utf8');
@@ -32,7 +32,6 @@ export async function POST(request: NextRequest) {
       status: 'Open',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
-      user,
     };
     tickets.push(newTicket);
     fs.writeFileSync(filePath, JSON.stringify(tickets, null, 2));

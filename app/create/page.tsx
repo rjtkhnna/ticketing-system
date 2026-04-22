@@ -8,9 +8,7 @@ export default function CreateTicket() {
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState<'Critical' | 'High' | 'Medium' | 'Low'>('Medium');
-  const [user, setUser] = useState('');
   const [categories, setCategories] = useState<string[]>([]);
-  const [newCategory, setNewCategory] = useState('');
   const router = useRouter();
 
   useEffect(() => {
@@ -24,27 +22,12 @@ export default function CreateTicket() {
     const res = await fetch('/api/tickets', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, description, category, priority, user }),
+      body: JSON.stringify({ title, description, category, priority }),
     });
     if (res.ok) {
       router.push('/');
     } else {
       alert('Error creating ticket');
-    }
-  };
-
-  const handleAddCategory = async () => {
-    if (!newCategory) return;
-    const res = await fetch('/api/categories', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ category: newCategory }),
-    });
-    if (res.ok) {
-      setCategories([...categories, newCategory]);
-      setNewCategory('');
-    } else {
-      alert('Error adding category');
     }
   };
 
@@ -68,11 +51,6 @@ export default function CreateTicket() {
           </select>
         </div>
         <div>
-          <label className="block">Add New Category</label>
-          <input type="text" value={newCategory} onChange={e => setNewCategory(e.target.value)} className="w-full p-2 border" />
-          <button type="button" onClick={handleAddCategory} className="mt-2 bg-green-500 text-white px-4 py-2 rounded">Add Category</button>
-        </div>
-        <div>
           <label className="block">Priority</label>
           <select value={priority} onChange={e => setPriority(e.target.value as any)} className="w-full p-2 border">
             <option value="Critical">Critical</option>
@@ -80,10 +58,6 @@ export default function CreateTicket() {
             <option value="Medium">Medium</option>
             <option value="Low">Low</option>
           </select>
-        </div>
-        <div>
-          <label className="block">User</label>
-          <input type="text" value={user} onChange={e => setUser(e.target.value)} className="w-full p-2 border" required />
         </div>
         <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded">Create Ticket</button>
       </form>
